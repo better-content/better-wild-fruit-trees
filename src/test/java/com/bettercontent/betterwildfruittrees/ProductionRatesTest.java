@@ -35,11 +35,12 @@ class ProductionRatesTest {
         assertEquals(0, credit);
     }
     @Test void rarityIsAdditionalToNativePlacementFrequency() {
-        assertEquals(128, WildFruitPolicy.FIELD_RARITY);
-        assertEquals(256, WildFruitPolicy.TREE_RARITY);
-        assertEquals(4096, 32 * WildFruitPolicy.FIELD_RARITY);
-        assertEquals(49_152, 384 * WildFruitPolicy.FIELD_RARITY);
-        assertEquals(10_496, 41 * WildFruitPolicy.TREE_RARITY);
+        assertEquals(8, WildFruitPolicy.FIELD_RARITY);
+        assertEquals(8, WildFruitPolicy.TREE_RARITY);
+        assertEquals(256, WildFruitPolicy.OPTIONAL_TREE_RARITY);
+        assertEquals(256, 32 * WildFruitPolicy.FIELD_RARITY);
+        assertEquals(3072, 384 * WildFruitPolicy.FIELD_RARITY);
+        assertEquals(328, 41 * WildFruitPolicy.TREE_RARITY);
     }
     @Test void bankIsBoundedAndDoesNotMultiplyWithTimeJumps() {
         assertEquals(5000, ProductionRates.accrue(0, 0, 50_000_000));

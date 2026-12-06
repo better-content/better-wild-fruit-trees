@@ -21,8 +21,10 @@ public final class WildFruitPolicy {
                          Adapter adapter, boolean savedRoot, Set<String> stock, Set<String> plantingBlocks) {}
     public static final Map<String, Policy> POLICIES = policies();
     public static final int HARVEST_MULTIPLIER = 8;
-    public static final int FIELD_RARITY = 128;
-    public static final int TREE_RARITY = 256;
+    // These gates compound with native biome and frequency selection.
+    public static final int FIELD_RARITY = 8;
+    public static final int TREE_RARITY = 8;
+    public static final int OPTIONAL_TREE_RARITY = 256;
     public static final int SOIL_LONGEVITY_MULTIPLIER = 3;
     public static final int FRUIT_PLACEMENT_ATTEMPTS = 12;
     public static final float MIN_BRANCH_HARDNESS = 80F;

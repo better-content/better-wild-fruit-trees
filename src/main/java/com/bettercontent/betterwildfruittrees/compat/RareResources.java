@@ -13,8 +13,10 @@ public final class RareResources {
         String id = selected.getSpecies().getRegistryName().toString();
         // Legacy direct selectors remain exactly native. Both pinned selector implementations return
         // decisions directly, not by invoking each other, so each new selection consumes one gate.
-        if (!(direct ? WildFruitPolicy.savedRoot(id) : WildFruitPolicy.protectsSpecies(id))) return selected;
-        if (random.nextInt(WildFruitPolicy.TREE_RARITY) == 0) return selected;
+        var policy = WildFruitPolicy.policy(id);
+        if (policy == null || (direct && !policy.savedRoot())) return selected;
+        int rarity = policy.savedRoot() ? WildFruitPolicy.OPTIONAL_TREE_RARITY : WildFruitPolicy.TREE_RARITY;
+        if (random.nextInt(rarity) == 0) return selected;
         if (id.equals(WildFruitPolicy.SAGUARO)) {
             String ordinary = random.nextInt(7) < 6 ? "pillar_cactus" : "pipe_cactus";
             return new SpeciesSelection(Species.REGISTRY.get(new ResourceLocation("dynamictreesplus", ordinary)));

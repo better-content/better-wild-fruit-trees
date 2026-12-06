@@ -188,15 +188,15 @@ public final class WildBushGameTests {
             boolean present = !id.startsWith("ars_nouveau:") || net.minecraftforge.fml.ModList.get().isLoaded("ars_nouveau");
             boolean widened = false;
             for (int x=-24;x<=24;x++) for(int z=-24;z<=24;z++) level.setBlock(origin.offset(x,0,z), Blocks.AIR.defaultBlockState(), 2);
-            for (int roll=1;roll<128;roll++) {
-                var rejected = new RarityGameTests.Rolls(1, true, 128, roll);
+            for (int roll = 1; roll < WildFruitPolicy.FIELD_RARITY; roll++) {
+                var rejected = new RarityGameTests.Rolls(1, true, WildFruitPolicy.FIELD_RARITY, roll);
                 h.assertTrue(!feature.place(region, level.getChunkSource().getGenerator(), rejected, origin), "Rare field accepted rejected roll " + id + " " + roll);
                 h.assertTrue(rejected.consumed() == present, "Wrong field rarity draw/absent-mod behavior " + id);
             }
             for (int[] corner : new int[][]{{0, 0}, {15, 0}, {0, 15}, {15, 15}}) {
                 for (int x=-24;x<=24;x++) for(int z=-24;z<=24;z++) level.setBlock(origin.offset(x,0,z), Blocks.AIR.defaultBlockState(), 2);
                 var edgeOrigin = new BlockPos(chunk.getMinBlockX() + corner[0], origin.getY(), chunk.getMinBlockZ() + corner[1]);
-                var random = new RarityGameTests.Rolls(112 + corner[0] + 16 * corner[1], false, 128, 0);
+                var random = new RarityGameTests.Rolls(112 + corner[0] + 16 * corner[1], false, WildFruitPolicy.FIELD_RARITY, 0);
                 h.assertTrue(feature.place(region, level.getChunkSource().getGenerator(), random, edgeOrigin) == present, "Native/optional feature placement " + id);
                 h.assertTrue(random.consumed() == present, "Accepted field did not use its rarity gate " + id);
                 int count = 0, minX = 99, maxX = -99, minZ = 99, maxZ = -99;

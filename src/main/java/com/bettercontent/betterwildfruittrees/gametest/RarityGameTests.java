@@ -71,8 +71,8 @@ public final class RarityGameTests {
                 var chance = entry.getChanceSelector();
                 var density = entry.getDensitySelector();
                 entry.setSpeciesSelector(selector, BiomeDatabase.Operation.SPLICE_BEFORE);
-                for (int roll=0;roll<256;roll++) {
-                    var random = new Rolls(1, true, pass+1, pass, 256, roll);
+                for (int roll = 0; roll < WildFruitPolicy.TREE_RARITY; roll++) {
+                    var random = new Rolls(1, true, pass+1, pass, WildFruitPolicy.TREE_RARITY, roll);
                     var result = entry.getSpeciesSelector().getSpecies(BlockPos.ZERO, soil, random);
                     h.assertTrue(random.consumed() && result.isHandled() && result.getSpecies() == (roll==0 ? fruit : oak),
                             "Protected fruit lottery/fallback changed " + id + " roll=" + roll);

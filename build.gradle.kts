@@ -61,16 +61,16 @@ val coconutNativeAbi by configurations.creating { isTransitive = false }
 dependencies {
     add(coconutNativeAbi.name, "curse.maven:natures-spirit-1044992:6962783")
     minecraft("net.minecraftforge:forge:1.20.1-47.4.13")
-    implementation(fg.deobf("curse.maven:dynamic-trees-252818:7502488"))
+    implementation(fg.deobf("curse.maven:dynamic-trees-252818:8227003"))
     implementation(fg.deobf("curse.maven:dynamic-trees-fruits-delight-1360918:7079680"))
-    runtimeOnly(fg.deobf("curse.maven:fruits-delight-943774:8304691"))
-    runtimeOnly(fg.deobf("curse.maven:farmers-delight-398521:8007609"))
+    runtimeOnly(fg.deobf("curse.maven:fruits-delight-943774:9787900"))
+    runtimeOnly(fg.deobf("curse.maven:farmers-delight-398521:8765179"))
     runtimeOnly(fg.deobf("curse.maven:patchouli-306770:7731017"))
-    compileOnly(fg.deobf("curse.maven:tconstruct-74072:7449219"))
-    compileOnly(fg.deobf("curse.maven:mantle-74924:7563777"))
+    compileOnly(fg.deobf("curse.maven:tconstruct-74072:8944121"))
+    compileOnly(fg.deobf("curse.maven:mantle-74924:9446748"))
     if (!project.hasProperty("withoutTConFixture")) {
-        runtimeOnly(fg.deobf("curse.maven:tconstruct-74072:7449219"))
-        runtimeOnly(fg.deobf("curse.maven:mantle-74924:7563777"))
+        runtimeOnly(fg.deobf("curse.maven:tconstruct-74072:8944121"))
+        runtimeOnly(fg.deobf("curse.maven:mantle-74924:9446748"))
     }
     if (!project.hasProperty("withoutArsFixture")) {
         runtimeOnly(fg.deobf("curse.maven:ars-nouveau-401955:6688854"))

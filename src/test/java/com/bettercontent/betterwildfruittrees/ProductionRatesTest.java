@@ -10,8 +10,8 @@ class ProductionRatesTest {
     }
     @Test void allFourBushesNormalizeToFortyItemsAtMeanFieldSize() {
         for (String id : new String[]{"minecraft:sweet_berry_bush", "ars_nouveau:sourceberry_bush",
-                "fruitsdelight:blueberry_bush", "fruitsdelight:cranberry_bush"}) {
-            double yield = id.startsWith("fruitsdelight:") ? 1.5 : 2.5;
+                "fruitsdelight:blueberry_bush", "fruitsdelight:cranberry_bush", "regions_unexplored:salmonberry_bush"}) {
+            double yield = id.equals("regions_unexplored:salmonberry_bush") ? 2.0 : id.startsWith("fruitsdelight:") ? 1.5 : 2.5;
             double perPlant = ProductionRates.DAY_TICKS * 3.0 / 4096
                     * ProductionRates.bushGrowthChance(id) / 2 * yield;
             assertEquals(40, perPlant * 36, 1e-10);

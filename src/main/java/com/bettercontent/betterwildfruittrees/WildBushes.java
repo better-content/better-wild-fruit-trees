@@ -13,7 +13,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Explicit bush inventory: foods are not propagule loot and must remain edible/craftable. */
 public final class WildBushes {
-    public static final Set<String> BLOCKS = Set.of("minecraft:sweet_berry_bush",
+    public static final Set<String> BLOCKS = Set.of("minecraft:sweet_berry_bush", "regions_unexplored:salmonberry_bush",
         "fruitsdelight:blueberry_bush", "fruitsdelight:cranberry_bush", "ars_nouveau:sourceberry_bush");
     private static final Set<net.minecraft.resources.ResourceLocation> IDS = BLOCKS.stream()
         .map(net.minecraft.resources.ResourceLocation::new).collect(java.util.stream.Collectors.toUnmodifiableSet());

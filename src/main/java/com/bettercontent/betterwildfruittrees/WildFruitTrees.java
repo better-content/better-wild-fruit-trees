@@ -32,7 +32,7 @@ public final class WildFruitTrees {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void onUse(PlayerInteractEvent.RightClickBlock event) {
         String held = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem()).toString();
-        if (java.util.Set.of("minecraft:sweet_berries", "fruitsdelight:blueberry", "fruitsdelight:cranberry", "ars_nouveau:sourceberry_bush", "ars_nouveau:sourceberry").contains(held)
+        if (java.util.Set.of("minecraft:sweet_berries", "regions_unexplored:salmonberry", "fruitsdelight:blueberry", "fruitsdelight:cranberry", "ars_nouveau:sourceberry_bush", "ars_nouveau:sourceberry").contains(held)
             && event.getLevel().getBlockState(event.getPos()).getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock) {
             event.setCancellationResult(InteractionResult.FAIL);
             event.setCanceled(true);

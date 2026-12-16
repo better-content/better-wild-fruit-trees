@@ -14,6 +14,7 @@ public final class ProductionRates {
         double yield = switch (id) {
             case "minecraft:sweet_berry_bush", "ars_nouveau:sourceberry_bush" -> 2.5;
             case "fruitsdelight:blueberry_bush", "fruitsdelight:cranberry_bush" -> 1.5;
+            case "regions_unexplored:salmonberry_bush" -> 2.0;
             default -> 0;
         };
         // Native ripe picking resets two stages below ripe. At randomTickSpeed=3 each block

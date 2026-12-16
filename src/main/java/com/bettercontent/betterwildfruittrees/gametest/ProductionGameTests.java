@@ -80,7 +80,7 @@ public final class ProductionGameTests {
                     }
                 }
                 h.assertTrue(level.getRawBrightness(pos.above(), 0) >= 9, "Native growth light prerequisite lost after " + id);
-                double yield = id.startsWith("fruitsdelight:") ? 1.5 : 2.5;
+                double yield = id.equals("regions_unexplored:salmonberry_bush") ? 2.0 : id.startsWith("fruitsdelight:") ? 1.5 : 2.5;
                 double expected = trials * ProductionRates.bushGrowthChance(id) / 2 * yield;
                 h.assertTrue(Math.abs(output - expected) < expected * .2,
                         "Native renewable output outside statistical band " + id + " expected=" + expected + " actual=" + output

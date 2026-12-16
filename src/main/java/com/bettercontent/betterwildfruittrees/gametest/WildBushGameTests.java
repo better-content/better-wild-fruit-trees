@@ -55,7 +55,7 @@ public final class WildBushGameTests {
         for (String id : WildBushes.BLOCKS) {
             h.assertTrue(level.getRawBrightness(pos.above(), 0) >= 9, "Native growth light prerequisite lost before " + id);
             var block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(id));
-            if (block == null || block == Blocks.AIR) { h.assertTrue(id.startsWith("ars_nouveau:"), "Missing mandatory bush"); continue; }
+            if (block == null || block == Blocks.AIR) { h.assertTrue(id.startsWith("ars_nouveau:") || (id.equals("regions_unexplored:salmonberry_bush") && !net.minecraftforge.fml.ModList.get().isLoaded("regions_unexplored")), "Missing mandatory bush " + id); continue; }
             var mature = WildBushes.mature(block.defaultBlockState());
             IntegerProperty age = (IntegerProperty)mature.getProperties().stream().filter(p -> p.getName().equals("age")).findFirst().orElseThrow();
             var shape = mature.getShape(level, pos).bounds();
@@ -124,6 +124,7 @@ public final class WildBushGameTests {
                 case "minecraft:sweet_berry_bush" -> "minecraft:sweet_berries";
                 case "fruitsdelight:blueberry_bush" -> "fruitsdelight:blueberry";
                 case "fruitsdelight:cranberry_bush" -> "fruitsdelight:cranberry";
+                case "regions_unexplored:salmonberry_bush" -> "regions_unexplored:salmonberry";
                 default -> "ars_nouveau:sourceberry_bush";
             }));
             h.assertTrue(item instanceof BlockItem, "Expected pinned native bush item " + id);
@@ -182,10 +183,13 @@ public final class WildBushGameTests {
         for (int z = -1; z <= 1; z++) for (int x = -1; x <= 1; x++) chunks.add(level.getChunk(chunk.x + x, chunk.z + z));
         // Exercise the native decoration write/read boundary, not just unrestricted ServerLevel placement.
         var region = new net.minecraft.server.level.WorldGenRegion(level, chunks, net.minecraft.world.level.chunk.ChunkStatus.FEATURES, 1);
-        for (String id : new String[]{"minecraft:patch_berry_bush", "fruitsdelight:blueberry_bush", "fruitsdelight:cranberry_bush", "ars_nouveau:patch_berry"}) {
+        for (String id : new String[]{"minecraft:patch_berry_bush", "fruitsdelight:blueberry_bush", "fruitsdelight:cranberry_bush", "ars_nouveau:patch_berry", "regions_unexplored:patch_salmonberry_bush"}) {
             var feature = registry.get(new ResourceLocation(id));
             h.assertTrue(feature.feature() instanceof WildBushField, "Configured feature not overridden " + id);
-            boolean present = !id.startsWith("ars_nouveau:") || net.minecraftforge.fml.ModList.get().isLoaded("ars_nouveau");
+            boolean present = switch (new ResourceLocation(id).getNamespace()) {
+                case "ars_nouveau", "regions_unexplored" -> net.minecraftforge.fml.ModList.get().isLoaded(new ResourceLocation(id).getNamespace());
+                default -> true;
+            };
             boolean widened = false;
             for (int x=-24;x<=24;x++) for(int z=-24;z<=24;z++) level.setBlock(origin.offset(x,0,z), Blocks.AIR.defaultBlockState(), 2);
             for (int roll = 1; roll < WildFruitPolicy.FIELD_RARITY; roll++) {
